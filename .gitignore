@@ -1,0 +1,48 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+*.egg
+
+# Virtual environment
+venv/
+ENV/
+env/
+.venv/
+
+# Cache / build
+build/
+dist/
+pip-wheel-metadata/
+*.log
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+
+# Local environment variables
+.env
+
+# Artifacts directory
+artifacts/*.tmp
+artifacts/*.bak
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# VS Code settings
+.vscode/
+.settings/
+
+# --- Git ---
+*.orig
+
+# --- Misc ---
+*.swp
+*.swo
+*~
+

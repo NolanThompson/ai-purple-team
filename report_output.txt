@@ -1,0 +1,80 @@
+
+=== AI Purple-Team Correlated Report ===
+Artifacts: vuln_scan.json, web_logs.ndjson
+Time window: 2025-02-10T12:00:02+00:00 → 2025-02-10T12:03:15+00:00
+
+EXEC SUMMARY
+ Multiple hosts in the production environment are running software versions with known critical and high severity vulnerabilities, including Apache 2.4.49 (CVE-2021-41773) on web-01.prod.local and OpenSSH 7.4 (CVE-2018-15473) on jump-01.prod.local. A suspicious IP address 91.204.44.19 has performed a series of malicious activities across multiple hosts, including path traversal attempts, successful authentication after failed login, command execution downloading and running a script, AWS role assumption, file writing, database queries, SSH key addition, and creation of a backdoor user. These activities indicate a likely compromise and active exploitation of vulnerabilities or credentials.
+
+FINDINGS (evidence-linked)
+
+1. Critical Apache Vulnerability on web-01.prod.local [Vulnerability] (HIGH)
+   Audit: The vulnerability CVE-2021-41773 in Apache 2.4.49 on web-01.prod.local is confirmed by vuln_scan.json:L1 evidence showing the host, service, version, CVE, and critical severity with CVSS 9.8.
+   Evidence: vuln_scan.json:L1
+   Impact: Potential remote code execution or information disclosure due to CVE-2021-41773 in Apache 2.4.49.
+   Attack→Defense:
+     - Initial Access
+     - Execution
+   Next steps:
+     - Patch Apache to a non-vulnerable version
+     - Conduct a full security audit of web-01.prod.local
+     - Monitor for exploitation attempts related to CVE-2021-41773
+
+2. High Severity OpenSSH Vulnerability on jump-01.prod.local [Vulnerability] (HIGH)
+   Audit: The vulnerability CVE-2018-15473 in OpenSSH 7.4 on jump-01.prod.local is confirmed by vuln_scan.json:L4 evidence showing the host, service, version, CVE, and high severity with CVSS 8.8.
+   Evidence: vuln_scan.json:L4
+   Impact: Potential unauthorized access or privilege escalation due to CVE-2018-15473 in OpenSSH 7.4.
+   Attack→Defense:
+     - Initial Access
+     - Privilege Escalation
+   Next steps:
+     - Upgrade OpenSSH to a patched version
+     - Review SSH access logs for suspicious activity
+     - Enforce strong authentication mechanisms
+
+3. Suspicious Activity from IP 91.204.44.19 Across Multiple Hosts [Intrusion] (HIGH)
+   Audit: Multiple log entries from web_logs.ndjson:L1 through L17 show suspicious activities from IP 91.204.44.19 across multiple hosts including path traversal, failed and successful login, command execution, AWS role assumption, file writing, database queries, SSH key addition, and creation of a backdoor user, indicating likely compromise and active exploitation.
+   Evidence: web_logs.ndjson:L1; web_logs.ndjson:L2; web_logs.ndjson:L3; web_logs.ndjson:L4; web_logs.ndjson:L9; web_logs.ndjson:L10; web_logs.ndjson:L13; web_logs.ndjson:L16; web_logs.ndjson:L17
+   Impact: Compromise of multiple hosts including web-01.prod.local, api-02.prod.local, db-01.prod.local, and jump-01.prod.local with potential data exfiltration, persistence, and privilege escalation.
+   Attack→Defense:
+     - Initial Access
+     - Execution
+     - Persistence
+     - Privilege Escalation
+     - Defense Evasion
+   Next steps:
+     - Block IP 91.204.44.19 at network perimeter
+     - Conduct forensic analysis on affected hosts
+     - Reset credentials and keys potentially compromised
+     - Implement enhanced monitoring for lateral movement and suspicious commands
+
+4. High Severity Nginx Vulnerability on api-02.prod.local [Vulnerability] (HIGH)
+   Audit: The vulnerability CVE-2019-20372 in Nginx 1.16.1 on api-02.prod.local is confirmed by vuln_scan.json:L2 evidence showing the host, service, version, CVE, and high severity with CVSS 7.5.
+   Evidence: vuln_scan.json:L2
+   Impact: Potential remote code execution or denial of service due to CVE-2019-20372 in Nginx 1.16.1.
+   Attack→Defense:
+     - Initial Access
+     - Execution
+   Next steps:
+     - Upgrade Nginx to a patched version
+     - Monitor api-02.prod.local for exploitation attempts
+
+5. Medium Severity PostgreSQL Vulnerability on db-01.prod.local [Vulnerability] (MEDIUM)
+   Audit: The vulnerability CVE-2019-9193 in PostgreSQL 11.1 on db-01.prod.local is confirmed by vuln_scan.json:L3 evidence showing the host, service, version, CVE, and medium severity with CVSS 5.9.
+   Evidence: vuln_scan.json:L3
+   Impact: Potential unauthorized access or data leakage due to CVE-2019-9193 in PostgreSQL 11.1.
+   Attack→Defense:
+     - Initial Access
+     - Privilege Escalation
+   Next steps:
+     - Patch PostgreSQL to a non-vulnerable version
+     - Audit database access logs for suspicious queries
+
+OPEN QUESTIONS / NEEDS HUMAN VALIDATION
+ - Has the suspicious IP 91.204.44.19 been seen in other network logs or security devices?
+ - Are there any indications of data exfiltration following the compromise?
+ - What is the current patch management process for these hosts?
+ - Have any other users or hosts shown signs of compromise?
+
+=== End Report ===
+

@@ -1,0 +1,34 @@
+[
+  {
+    "host": "web-01.prod.local",
+    "service": "apache",
+    "version": "2.4.49",
+    "cve": "CVE-2021-41773",
+    "severity": "critical",
+    "cvss": 9.8
+  },
+  {
+    "host": "api-02.prod.local",
+    "service": "nginx",
+    "version": "1.16.1",
+    "cve": "CVE-2019-20372",
+    "severity": "high",
+    "cvss": 7.5
+  },
+  {
+    "host": "db-01.prod.local",
+    "service": "postgres",
+    "version": "11.1",
+    "cve": "CVE-2019-9193",
+    "severity": "medium",
+    "cvss": 5.9
+  },
+  {
+    "host": "jump-01.prod.local",
+    "service": "openssh",
+    "version": "7.4",
+    "cve": "CVE-2018-15473",
+    "severity": "high",
+    "cvss": 8.8
+  }
+]
